@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.controller.DetailController" stylesheets="@../css/style.css"
+      prefWidth="800" prefHeight="700" style="-fx-padding: 15; -fx-background-color: #f4f6f7;">
+
+    <VBox spacing="15" styleClass="detail-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0); -fx-padding: 20; -fx-background-radius: 8;">
+
+        <VBox spacing="10">
+            <Label fx:id="lblSubject" text="Tiêu đề thư" wrapText="true"
+                   style="-fx-font-size: 24px; -fx-font-family: 'Segoe UI'; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Circle radius="20" fill="#3498db"/>
+                <VBox spacing="2">
+                    <Label fx:id="lblSender" text="Người gửi" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    <Label fx:id="lblTime" text="Time" style="-fx-text-fill: #95a5a6; -fx-font-size: 12px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox fx:id="boxSpamActions" spacing="10" visible="false" alignment="CENTER_RIGHT">
+                    <Button fx:id="btnRestore" text="♻️ Khôi phục" onAction="#handleRestore"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;" visible="false"/>
+                    <Button fx:id="btnActionMain" text="🗑️ Xóa" onAction="#handleDelete"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                </HBox>
+            </HBox>
+            <Separator/>
+        </VBox>
+
+        <TextArea fx:id="txtContent" VBox.vgrow="ALWAYS" wrapText="true" editable="false" minHeight="300"
+                  style="-fx-background-color: transparent; -fx-font-size: 16px; -fx-font-family: 'Segoe UI'; -fx-text-fill: #333; -fx-padding: 5; -fx-background-insets: 0;"/>
+
+        <Separator/>
+
+        <VBox spacing="15">
+
+            <VBox fx:id="containerAttachments" visible="false" managed="false" spacing="5">
+                <Label text="📎 File đính kèm:" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d; -fx-font-size: 13px;"/>
+
+                <ScrollPane fitToWidth="true" maxHeight="100" style="-fx-background-color:transparent; -fx-background-insets:0;">
+                    <content>
+                        <FlowPane fx:id="boxAttachments" hgap="10" vgap="10" style="-fx-padding: 5;"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+            <VBox styleClass="ai-box" spacing="8" style="-fx-background-color: #f0f8ff; -fx-padding: 10; -fx-background-radius: 5; -fx-border-color: #d6eaf8; -fx-border-radius: 5;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="✨ AI Tóm tắt" style="-fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Phân tích ngay" onAction="#handleSummarize" style="-fx-font-size: 11px;"/>
+                    <Label fx:id="lblAiStatus" text="" style="-fx-font-style: italic; -fx-font-size: 11px;"/>
+                </HBox>
+                <TextArea fx:id="txtSummary" prefHeight="60" wrapText="true" editable="false"
+                          promptText="Bấm nút để xem tóm tắt nhanh..."
+                          style="-fx-background-color: transparent; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="↩ Trả lời" onAction="#handleReply"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15;"/>
+                <Button text="➡ Chuyển tiếp" onAction="#handleForward"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15;"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</VBox>

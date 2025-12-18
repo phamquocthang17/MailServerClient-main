@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="client.controller.ComposeController"
+            prefWidth="600" prefHeight="500" style="-fx-background-color: #ecf0f1;">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="Soạn thư mới" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <GridPane vgap="10" hgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="60" halignment="RIGHT"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Đến:" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTo" promptText="Người nhận..." style="-fx-background-radius: 5;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Chủ đề:" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSubject" promptText="Tiêu đề thư..." style="-fx-background-radius: 5;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox style="-fx-padding: 15;">
+            <TextArea fx:id="txtBody" wrapText="true" VBox.vgrow="ALWAYS"
+                      promptText="Nhập nội dung thư ở đây..."
+                      style="-fx-font-size: 14px; -fx-background-radius: 5; -fx-border-color: transparent;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Label fx:id="lblFileName" text="" style="-fx-text-fill: #2980b9; -fx-font-style: italic;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox>
+            <Separator/>
+            <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 15; -fx-background-color: white;">
+
+                <Button text="📎 Đính kèm" onAction="#handleAttach"
+                        style="-fx-background-color: #bdc3c7; -fx-cursor: hand;"/>
+
+                <Button text="🎤 Nhập giọng nói" onAction="#handleVoice"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+                <Label fx:id="lblStatus" text="" style="-fx-text-fill: #e67e22; -fx-font-weight: bold;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Hủy" onAction="#handleCancel"
+                        style="-fx-background-color: transparent; -fx-text-fill: #7f8c8d; -fx-cursor: hand;"/>
+
+                <Button text="Gửi thư ✈" onAction="#handleSend"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 20; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
